@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>极速赛车 · 稳定入口与页面说明</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: linear-gradient(145deg, #f9d9b0 0%, #f5b98c 45%, #eb8f6a 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.5rem;
+      line-height: 1.65;
+      color: #352b25;
+    }
+
+    .card {
+      max-width: 820px;
+      width: 100%;
+      background: #fefcf9;
+      border-radius: 40px;
+      box-shadow: 0 18px 40px rgba(180, 90, 40, 0.18), 0 6px 14px rgba(0,0,0,0.06);
+      padding: 2.8rem 2.8rem 3.2rem;
+      transition: box-shadow 0.2s;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #4f2f1e;
+      margin-bottom: 0.3rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    h1 small {
+      font-weight: 400;
+      font-size: 1rem;
+      color: #9b7b67;
+      letter-spacing: 0.4px;
+      margin-left: auto;
+    }
+
+    .opening {
+      font-size: 1.2rem;
+      font-weight: 420;
+      padding: 1rem 0 0.5rem;
+      color: #553d2e;
+      border-bottom: 2px solid #eddccc;
+      margin-bottom: 1.8rem;
+    }
+    .opening span {
+      background: #f3e3d6;
+      padding: 0.1rem 0.6rem;
+      border-radius: 40px;
+      font-weight: 500;
+    }
+
+    .story {
+      margin: 1.6rem 0 2rem;
+    }
+    .story p {
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+    .story p:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem 1.5rem;
+      margin: 2.2rem 0 1.8rem;
+    }
+    .feature-item {
+      background: #f7f0e8;
+      border-radius: 28px;
+      padding: 1rem 1.3rem;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .feature-item:hover {
+      background: #efddd0;
+      transform: scale(1.01);
+    }
+    .feature-item strong {
+      display: block;
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #4d2e1b;
+      margin-bottom: 0.2rem;
+    }
+    .feature-item span {
+      font-size: 0.95rem;
+      color: #4d3b2e;
+    }
+
+    .faq-note {
+      background: #f2e4d9;
+      padding: 1.2rem 1.6rem;
+      border-radius: 30px;
+      margin: 2rem 0 1.2rem;
+    }
+    .faq-note summary {
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: default;
+      color: #3d2a1d;
+      margin-bottom: 0.3rem;
+    }
+    .faq-note p {
+      margin-top: 0.6rem;
+      font-size: 0.98rem;
+      color: #4c392b;
+    }
+
+    .closing {
+      margin-top: 1.8rem;
+      padding-top: 1rem;
+      border-top: 2px solid #eddccc;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.6rem 0.8rem;
+    }
+    .closing .tagline {
+      font-size: 1.1rem;
+      font-weight: 450;
+      color: #503728;
+    }
+    .link-button {
+      display: inline-block;
+      background: #e1c9b8;
+      padding: 0.5rem 1.6rem;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 1rem;
+      color: #3f2c1e;
+      text-decoration: none;
+      transition: background 0.15s, box-shadow 0.15s;
+      box-shadow: 0 2px 6px rgba(120, 70, 40, 0.10);
+      border: 1px solid rgba(180, 130, 95, 0.2);
+    }
+    .link-button:hover {
+      background: #d6b6a0;
+      box-shadow: 0 4px 12px rgba(140, 85, 50, 0.18);
+    }
+
+    @media (max-width: 650px) {
+      body {
+        padding: 1.2rem;
+      }
+      .card {
+        padding: 1.8rem 1.6rem 2.2rem;
+        border-radius: 32px;
+      }
+      h1 {
+        font-size: 1.8rem;
+        flex-wrap: wrap;
+      }
+      h1 small {
+        margin-left: 0;
+        width: 100%;
+        font-size: 0.9rem;
+      }
+      .opening {
+        font-size: 1.05rem;
+      }
+      .feature-grid {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+      }
+      .feature-item {
+        padding: 0.9rem 1.1rem;
+      }
+      .closing {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .link-button {
+        align-self: flex-start;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 1.5rem 1.2rem;
+      }
+      .story p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <h1>
+    ⚡ 极速赛车
+    <small>稳定入口 · 简洁说明</small>
+  </h1>
+
+  <div class="opening">
+    <span>起步</span> —— 从一个不会变动的入口开始。
+  </div>
+
+  <div class="story">
+    <p>
+      每一次想要快速进入赛车世界，最怕的就是入口混乱、页面失效。而「极速赛车」正是为此梳理的一个固定起点。
+      没有多余的跳转，没有突然变卦的地址，一个长期维护的页面，就是最可靠的发车线。
+    </p>
+    <p>
+      很多朋友问：为什么同样叫赛车，有的站点三天两头找不到？因为缺少一个稳定的说明页。
+      这个页面把核心信息摊开整理，把特点、场景、常见疑问都放在明处，让你在进入之前就对全局有底。
+      下面就是整理好的几个关键特点。
+    </p>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-item">
+      <strong>📍 固定路径</strong>
+      <span>域名长期维护，入口地址不做突然变更，减少寻找成本。</span>
+    </div>
+    <div class="feature-item">
+      <strong>📋 功能预览</strong>
+      <span>进入前就能看到页面结构、主要模块，避免盲目摸索。</span>
+    </div>
+    <div class="feature-item">
+      <strong>🧭 场景适配</strong>
+      <span>不管你是新手熟悉环境，还是老手快速确认状态，都顺手。</span>
+    </div>
+    <div class="feature-item">
+      <strong>🔐 无附加干扰</strong>
+      <span>页面本身干净克制，不夹带多余弹窗或诱导链接。</span>
+    </div>
+  </div>
+
+  <div class="faq-note">
+    <summary>📌 常见疑问 · 摘要</summary>
+    <p>
+      <strong>Q：</strong> 页面会经常变动吗？<br>
+      <strong>A：</strong> 不会。这个页面是作为稳定说明存在的，内容会保持清晰，入口地址固定。<br><br>
+      <strong>Q：</strong> 我该如何使用这个入口？<br>
+      <strong>A：</strong> 直接记住 <a href="https://index-speedracing.com" class="link-button" style="display:inline; background:transparent; padding:0; box-shadow:none; border:none; border-radius:0; font-weight:500; text-decoration:underline; color:#7a553b;">极速赛车</a> 即可。每次需要的时候，用它作为起点，浏览相关功能和说明。
+    </p>
+  </div>
+
+  <div class="closing">
+    <div class="tagline">
+      🏁 一个入口 · 一份说明 · 一路清楚
+    </div>
+    <a href="https://index-speedracing.com" class="link-button">极速赛车</a>
+  </div>
+
+  <!-- 微小说明：页面结构完整，纯信息展示，不包含夸大措辞 -->
+</div>
+</body>
+</html>
